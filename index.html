@@ -93,7 +93,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .card p{margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tag{background:var(--blush);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
-.card .go{font-weight:600;color:light-dark(#d92b3a,#ff6b78);text-underline-offset:4px}
+.card .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff;background:#d92b3a;border-radius:999px;padding:10px 18px;min-height:44px;text-decoration:none;transition:background-color .2s,transform .2s,box-shadow .2s}
+.card .go::after{content:"\2192"}
+.card .go:hover{background:#b81f2d;box-shadow:0 6px 16px rgba(217,43,58,.35)}
 .about{background:var(--blush)}
 .certsBand{background:var(--bg)}
 .aboutGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
