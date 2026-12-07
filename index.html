@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head data-pf>
+<meta charset="utf-8" data-pf>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-pf>
+<title data-pf>Issa Omran — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an industrial engineering student, with a dark navy hero and cool gray sections, generated abstract artwork for each course project and a link to its report, an about-me introduction, a skills section, a certificates gallery with a zoom view, an education timeline and contact links. The owner can switch on an edit mode to change any text, add or remove projects, entries and certificates, upload or change pictures, and save the changes back to the page. Also known as a personal homepage, CV site or designer and developer portfolio." data-pf>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-pf>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" data-pf>
+<style data-pf>
+/* VOICE occasion: a confident personal poster, warm and direct
+   IDEA a printed exhibition catalogue: each project is a plate with its own artwork
+   PICTURE generated one-ink geometric artworks, a large hero plate plus one per project
+   COLOUR dark navy field, white and cool gray grounds, slate ink, bright blue accent
+   TYPE Unbounded display + Inter text
+   LAYOUT laptop: name across the top, art left and intro right; phone: name, art, intro stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#111827,#e5e7eb);--soft:light-dark(#4b5563,#9ca3af);--field:light-dark(#0f2a5c,#0b1d40);--fieldInk:#fff;--blush:light-dark(#e8ebf0,#1b202a);--cobalt:light-dark(#2a56c6,#8fb0ff);--line:light-dark(#d5d9e0,#2a2f3a);--card:light-dark(#ffffff,#151922);--deep:light-dark(#0b1d40,#070f22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:var(--fieldInk);padding-top:18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;max-width:1240px;margin:0 auto 40px}
+nav .brand{font-family:Unbounded,sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{font:600 15px/1 Inter,sans-serif;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero .btn.solid{background:#fff;color:#0f2a5c;border-color:#fff}
+.btn:focus-visible,a:focus-visible,[contenteditable]:focus-visible,input:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.name{font-size:clamp(48px,9vw,120px);font-weight:700}
+.role{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,30px);margin-top:14px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);margin-top:36px;align-items:stretch}
+.plate{position:relative;border-radius:18px;overflow:hidden;background:#fff;min-height:320px}
+.plate svg,.plate>img{position:absolute;inset:0;width:100%;height:100%}
+.plate>img{object-fit:cover;object-position:50% 28%}
+.heroGrid.withPhoto{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.withPhoto .plate{min-height:440px}
+.withPhoto .intro p{max-width:46ch}
+.intro{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.intro p{font-size:19px;line-height:1.5;margin:0;max-width:38ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.secHead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:28px}
+.secHead h2{font-size:clamp(32px,4vw,48px)}
+.secHead p{margin:0;color:var(--soft);max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card .art{position:relative;aspect-ratio:4/3;background:var(--blush)}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .art>img,.cert .shot>img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.cert{margin:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.cert .shot{position:relative;display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:14px;background:var(--blush);cursor:zoom-in;padding:0}
+.cert figcaption{display:flex;flex-direction:column;gap:2px}
+.cert b{font-family:Unbounded,sans-serif;font-weight:500;font-size:17px;line-height:1.2}
+.cert small{color:var(--soft);font-size:14px}
+.pic{position:absolute;left:10px;bottom:10px;z-index:3;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px Inter,sans-serif;padding:8px 12px;min-height:36px;cursor:pointer;gap:6px}
+.pic+.pic{left:auto;right:10px}
+#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
+#lb::backdrop{background:rgba(5,10,25,.82)}
+#lb img{display:block;max-width:100%;max-height:86vh;border-radius:10px;margin:0 auto}
+#lb p{color:#fff;text-align:center;margin:10px 0 0;font-weight:500}
+#lbX{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:600 20px Inter,sans-serif;cursor:pointer}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:22px}
+.card .sub{color:var(--soft);font-size:14px;font-weight:500}
+.card p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{background:var(--blush);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
+.card .go{font-weight:600;color:var(--cobalt);text-underline-offset:4px}
+.about{background:var(--blush)}
+.certsBand{background:var(--bg)}
+.aboutGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.aboutGrid .lead{font-size:clamp(20px,2vw,24px);line-height:1.45;margin:18px 0 0}
+.aboutGrid .more{margin:16px 0 0;max-width:62ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;align-items:start}
+#aboutOut .aboutGrid{display:block}
+.intro .aboutMe p.lead{font-size:21px;line-height:1.45;font-weight:500;max-width:46ch}
+.intro .aboutMe p.more{font-size:16px;line-height:1.6;margin-top:12px;opacity:.9;max-width:58ch}
+.skills h3{font-size:16px;margin-bottom:8px}
+.skills .row{display:flex;flex-wrap:wrap;gap:8px}
+.skills .tag{background:var(--bg)}
+.jobs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.jobs li{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.jobs .when{font-family:Unbounded,sans-serif;font-weight:500;font-size:18px;white-space:nowrap;min-width:8em}
+.jobs h3{font-size:20px}
+.jobs .org{color:var(--soft);font-weight:500;margin-top:4px}
+.jobs p{margin:8px 0 0;max-width:68ch}
+.contact{background:var(--deep);color:#fff}
+.contact h2{font-size:clamp(36px,6vw,72px);max-width:16ch}
+.contact .mail{display:inline-block;margin-top:26px;font-family:Unbounded,sans-serif;font-size:clamp(20px,3vw,34px);overflow-wrap:anywhere;text-underline-offset:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.links .btn{position:relative}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;opacity:.8}
+.sample{font-size:13px;opacity:.85;margin-top:22px}
+/* edit mode */
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+#bar .btn{padding:10px 16px}
+#bar .btn.solid{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+#bar .msg{font-size:14px;font-weight:500;margin-right:6px}
+body.editing #bar{display:flex}
+body.editing{padding-bottom:110px}
+body.editing [data-k]{outline:1.5px dashed color-mix(in srgb,currentColor 45%,transparent);outline-offset:3px;border-radius:4px;cursor:text}
+body.editing [data-k]:empty::before{content:attr(data-ph);opacity:.5}
+.ed{display:none}
+body.editing .ed{display:inline-flex}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font:600 18px/1 Inter,sans-serif;cursor:pointer;align-items:center;justify-content:center}
+.jobs .x{top:18px;right:0}
+.add{border:2px dashed var(--line);border-radius:18px;background:transparent;color:var(--soft);font:600 16px Inter,sans-serif;min-height:120px;cursor:pointer;align-items:center;justify-content:center}
+.url{display:none;width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+body.editing .url{display:block}
+.tag .x,.links .x{position:static;width:22px;height:22px;font-size:13px;margin-left:6px}
+.tag{display:inline-flex;align-items:center}
+.miniAdd{border:1.5px dashed currentColor;background:none;color:inherit;border-radius:999px;padding:4px 12px;font:500 13px Inter,sans-serif;cursor:pointer;opacity:.7}
+@media(max-width:820px){.heroGrid,.aboutGrid{grid-template-columns:minmax(0,1fr)}.plate{min-height:240px}}
+@media(max-width:600px){nav{margin-bottom:28px}.jobs li{grid-template-columns:minmax(0,1fr)}.jobs .when{font-size:16px}#bar{border-radius:18px;bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.plate svg .spin{transform-origin:center;transform-box:fill-box;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body data-pf>
+<header class="hero band" id="top" data-pf>
+  <nav><a class="brand" href="#top" id="navBrand">Issa Omran</a><a href="#work">Projects</a><a href="#about">Skills</a><a href="#certificates">Certificates</a><a href="#experience">Education</a><a href="#contact">Contact</a><button class="btn" id="editBtn" type="button" hidden>Edit page</button></nav>
+  <div class="wrap" id="heroOut"></div>
+</header>
+<main data-pf>
+  <section class="band" id="work"><div class="wrap" id="workOut"></div></section>
+  <section class="band about" id="about"><div class="wrap" id="aboutOut"></div></section>
+  <section class="band certsBand" id="certificates"><div class="wrap" id="certOut"></div></section>
+  <section class="band about" id="experience"><div class="wrap" id="expOut"></div></section>
+  <section class="band contact" id="contact"><div class="wrap" id="contactOut"></div></section>
+</main>
+<dialog id="lb" aria-label="Picture" data-pf><button id="lbX" type="button" aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+<input type="file" id="picIn" accept="image/*" hidden data-pf>
+<div id="bar" role="toolbar" aria-label="Edit tools" data-pf><span class="msg" id="barMsg">Editing: click any text to change it</span><button class="btn" id="discardBtn" type="button">Discard</button><button class="btn" id="copyBtn" type="button">Copy data</button><button class="btn solid" id="saveBtn" type="button">Save changes</button></div>
+<script id="pf-data" type="application/json" data-pf>
+{"name": "Issa Omran", "role": "Industrial Engineering student", "intro": "I'm interested in process optimization, operational performance and data-driven decisions, and I enjoy turning messy processes into ones that run smoothly.", "location": "HTU, Amman, Jordan", "status": "Graduating 2028 to 2029", "email": "issaomran.109@gmail.com", "photo": "", "workTitle": "Projects", "workNote": "Course Projects Completed During My Bachelor's Degree in Industrial Engineering at HTU", "projects": [{"title": "CHRG sales and profit analytics", "course": "Data Analytics", "desc": "Business intelligence and predictive analytics on sales, profit, discounts, regions and customer segments to find what really drives profitability.", "tags": ["Business intelligence", "Predictive analytics", "Power BI"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQAdDUwyXpWqQ5n1MkcPUH68AZUlWpVbvqGbG3dm9nZqkQQ?e=EL0ow9", "img": "img/chrg.jpg"}, {"title": "Almarai financial analysis", "course": "Financial Analysis", "desc": "A financial analysis of Almarai Company covering its statements, ratios, cash flow and investment feasibility.", "tags": ["Financial ratios", "Cash flow", "Feasibility"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQAH8HMUuo8RQL3ZWH1RQbiKAdcrL6P91YYl929GI96onhI?e=o1d9pU", "img": "img/almarai.jpg"}, {"title": "FreshBite optimization framework", "course": "Operations Research", "desc": "An integrated optimization framework for FreshBite's production, sourcing, scheduling and distribution decisions.", "tags": ["Optimization", "Scheduling", "Supply chain"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCjoNZhMiuOQoffRT-WCS_IARTbYMLIrt3gp1Jta9phwII?e=E48Uc6", "img": "img/freshbite.jpg"}, {"title": "Course registration and can manufacturing", "course": "Quality and Process Improvement", "desc": "A Lean Six Sigma, SPC and DOE project to improve HTU's course registration process and analyze a can manufacturing process.", "tags": ["Lean Six Sigma", "SPC", "DOE"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQDbEkQVBidUQ5M72DrqRuKPAbT-n5PUMKof6YlrSZybNLY?e=FH9M3Z", "img": "img/qpi.jpg"}, {"title": "Plastic freezing bag factory SPC", "course": "Statistical Process Control", "desc": "An SPC study of bag dimensions and defect rates at a plastic freezing bag factory.", "tags": ["SPC", "Control charts", "Minitab"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCVGk7iIpKMSJ3wa3XxGabgAYZpuO-7vzU4FmUVLd0po9E?e=qdg4tL", "img": "img/spc.jpg"}, {"title": "KindWashPlus", "course": "Engineering Design", "desc": "A portable hygiene assistant that helps elderly users wash their hands and feet safely.", "tags": ["Product design", "Accessibility", "SolidWorks"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQA1LwKf4C4pRr1udXY5TrDBAUp4cyeDvDgskpodfCil_MM?e=TonoqJ", "img": "img/kindwash.jpg"}, {"title": "HTU PathFinder", "course": "Introduction to AI and Data Science", "desc": "An AI academic advising system that checks eligibility, suggests majors and answers admission questions.", "tags": ["AI", "Python", "Data science"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQDLzaAPgxbjQ6q7qrCKhp2IAV5EVCmp3yzcXSoe3IdlFp4?e=n5mUIr", "img": "img/pathfinder.jpg"}, {"title": "Moisture-free plastic production", "course": "Managing a Professional Engineering Project", "desc": "A reliability project to reduce moisture-related defects in plastic production.", "tags": ["Reliability", "Quality", "Project management"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQC1Gapwx7XgTIWIEJQB1HMOAf-F_GpM-17TP535rk-c1-I?e=3WIbLP", "img": "img/moisture.jpg"}, {"title": "SPM-Cool PV", "course": "Professional Engineering Management", "desc": "A predictive maintenance and cooling system for solar PV farms.", "tags": ["Predictive maintenance", "Solar energy", "Engineering management"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCAqK228vNzR4eKJR5BBJl-ASx1J-SbPckG6S2phruzsXw?e=IqeYag", "img": "img/spmcool.jpg"}], "aboutTitle": "Skills", "aboutLead": "Hello, I'm Issa, an Industrial Engineering student at Al Hussein Technical University (HTU).", "aboutMore": "I graduated from Al Kon International School in Jeddah with an American Diploma, and I'm now working toward my Bachelor's in Industrial Engineering. I'm most interested in process optimization, operational performance and making decisions backed by data.", "skills": [{"group": "Technical skills", "items": ["Process improvement", "Lean Six Sigma", "DMAIC", "SPC", "Quality control", "Data analysis", "Power BI", "Microsoft Project", "Microsoft Office", "AutoCAD", "SolidWorks", "Minitab", "Python", "SQL"]}, {"group": "Soft skills", "items": ["Leadership", "Teamwork", "Communication", "Presentation", "Problem solving", "Critical thinking", "Time management"]}, {"group": "Languages", "items": ["Arabic (native)", "English (fluent)", "French (elementary)"]}], "certsTitle": "Certificates & awards", "certs": [{"title": "Lean Six Sigma White Belt", "by": "The Council for Six Sigma Certification", "img": "img/cert-lss.jpg"}, {"title": "Business Analytics with Excel", "by": "Microsoft and Simplilearn SkillUp", "img": "img/cert-excel.jpg"}, {"title": "Data Analyst 101", "by": "Microsoft and Simplilearn SkillUp", "img": "img/cert-data101.jpg"}, {"title": "Volunteer participation certificate", "by": "National Center for Non-Profit Sector, 38 volunteer hours", "img": "img/cert-volunteer.jpg"}, {"title": "IELTS Academic, overall band 7.0 (C1)", "by": "British Council, IDP and Cambridge English", "img": "img/cert-ielts.jpg"}, {"title": "Award ceremony at HTU", "by": "Al Hussein Technical University", "img": "img/award-htu.jpg"}], "expTitle": "Education", "jobs": [{"when": "Now to 2029", "title": "Bachelor's in Industrial Engineering", "org": "Al Hussein Technical University (HTU), Amman", "desc": "Coursework across operations research, quality and process improvement, statistical process control, data analytics and engineering management."}, {"when": "Graduated", "title": "American Diploma, SAT ", "org": "Al Kon International School, Jeddah", "desc": "Class of 2024"}], "contactTitle": "Let's connect.", "links": [{"label": "WhatsApp", "url": "0793444933"}], "footer": "Welcome to my portfolio."}
+</script>
+<script id="pf-main" data-pf>
+{
+const SRC = document.documentElement.outerHTML;
+const dataEl = document.getElementById('pf-data');
+const original = JSON.parse(dataEl.textContent);
+let S = JSON.parse(JSON.stringify(original));
+let editing = false, dirty = false, art = null, canWrite = false;
+const DRAFT = 'pf-draft-v1';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; };
+const get = p => p.split('.').reduce((o, k) => o?.[k], S);
+const set = (p, v) => { const ks = p.split('.'); const last = ks.pop(); const o = ks.reduce((o, k) => o[k], S); o[last] = v; };
+const t = (p, tag = 'span', cls = '', ph = 'Type here') => `<${tag}${cls ? ` class="${cls}"` : ''} data-k="${p}" data-ph="${esc(ph)}">${esc(get(p))}</${tag}>`;
+const x = (act, i, j) => `<button class="x ed" type="button" data-act="${act}" data-i="${i}"${j != null ? ` data-j="${j}"` : ''} aria-label="Remove">×</button>`;
+
+/* seeded one-ink artwork */
+function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % 2147483646 + 1; }
+function artwork(seed, W, H, inks, bg) {
+  let s = hash(seed); const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const ink = () => inks[Math.floor(r() * inks.length)];
+  let g = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  const cols = 3 + Math.floor(r() * 3), cw = W / cols, rows = Math.max(2, Math.round(H / cw)), rh = H / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x0 = i * cw, y0 = j * rh, k = Math.floor(r() * 6), c = ink(), m = Math.min(cw, rh);
+    if (k === 0) g += `<circle cx="${x0 + cw / 2}" cy="${y0 + rh / 2}" r="${m * .42}" fill="${c}"/>`;
+    else if (k === 1) g += `<path d="M${x0} ${y0 + rh}A${cw / 2} ${rh} 0 0 1 ${x0 + cw} ${y0 + rh}Z" fill="${c}"/>`;
+    else if (k === 2) { for (let q = 0; q < 5; q++) g += `<rect x="${x0}" y="${y0 + q * rh / 5}" width="${cw}" height="${rh / 10}" fill="${c}"/>`; }
+    else if (k === 3) g += `<path d="M${x0} ${y0}L${x0 + cw} ${y0}L${x0} ${y0 + rh}Z" fill="${c}"/>`;
+    else if (k === 4) g += `<rect x="${x0 + cw * .12}" y="${y0 + rh * .12}" width="${cw * .76}" height="${rh * .76}" rx="${m * .2}" fill="${c}"/>`;
+    else { const n = 3 + Math.floor(r() * 3); for (let q = 0; q < n; q++) for (let w = 0; w < n; w++) g += `<circle cx="${x0 + (q + .5) * cw / n}" cy="${y0 + (w + .5) * rh / n}" r="${m / n * .22}" fill="${c}"/>`; }
+  }
+  const big = m => `<circle class="spin" cx="${W * (.25 + r() * .5)}" cy="${H * (.3 + r() * .4)}" r="${Math.min(W, H) * m}" fill="none" stroke="${ink()}" stroke-width="${Math.min(W, H) * .05}" stroke-dasharray="${Math.min(W, H) * .1} ${Math.min(W, H) * .05}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}${big(.32)}</svg>`;
+}
+const PAL = [['#0f2a5c', '#2a56c6', '#6b7280', '#b8c2d4'], ['#2a56c6', '#0f2a5c', '#9ca3af', '#4b5563'], ['#4b5563', '#0f2a5c', '#c7ccd6', '#2a56c6']];
+const img = u => { u = String(u || '').trim(); return /^img\/[\w.-]+$/.test(u) || /^\/_blob\/[^\s"'<>]+$/.test(u) || /^https:\/\//i.test(u) || /^data:image\/(png|jpe?g|webp|gif);base64,/.test(u) ? u : ''; };
+const picBtn = (path, label = 'Change picture') => `<button class="pic ed" type="button" data-act="pic" data-p="${path}">${label}</button>`;
+const wa = u => { const d = String(u || '').replace(/[^\d+]/g, ''); if (!/^\+?\d{8,15}$/.test(d) || /^https?:/i.test(String(u).trim())) return ''; return 'https://wa.me/' + d.replace(/^\+/, '').replace(/^0/, '962'); };
+
+function render() {
+  $('navBrand').textContent = S.name || 'Home';
+  document.title = (S.name || 'My') + ' — Portfolio';
+  $('heroOut').innerHTML = `
+    ${t('name', 'h1', 'name', 'Your name')}
+    ${t('role', 'div', 'role', 'What you do')}
+    <div class="heroGrid${img(S.photo) ? ' withPhoto' : ''}">
+      <div class="plate">${img(S.photo) ? `<img src="${esc(img(S.photo))}" alt="Photo of ${esc(S.name)}">` : artwork(S.name + S.role, 600, 360, PAL[0], '#eef1f6')}${picBtn('photo', img(S.photo) ? 'Change photo' : 'Add photo')}${img(S.photo) ? `<button class="pic ed" type="button" data-act="noPic" data-p="photo">Remove</button>` : ''}</div>
+      <div class="intro">
+        <div class="aboutMe">${t('aboutLead', 'p', 'lead', 'Your one-line story')}${t('aboutMore', 'p', 'more', 'A little more about you')}</div>
+        <div class="meta">${t('location', 'span', 'chip', 'Location')}${t('status', 'span', 'chip', 'Availability')}</div>
+        <div class="ctas"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+`;
+  $('workOut').innerHTML = `
+    <div class="secHead">${t('workTitle', 'h2')}${t('workNote', 'p')}</div>
+    <div class="grid">${S.projects.map((p, i) => `
+      <article class="card">${x('delProject', i)}
+        <div class="art">${img(p.img) ? `<img src="${esc(img(p.img))}" alt="${esc(p.title)} cover" loading="lazy">` : artwork(p.title + i, 400, 300, PAL[i % 3], ['#e6eaf2', '#eceef1', '#dde3ee'][i % 3])}${picBtn(`projects.${i}.img`, img(p.img) ? 'Change picture' : 'Add picture')}${img(p.img) ? `<button class="pic ed" type="button" data-act="noPic" data-p="projects.${i}.img">Remove</button>` : ''}</div>
+        <div class="body">
+          ${t(`projects.${i}.title`, 'h3', '', 'Project name')}
+          <div class="sub">${t(`projects.${i}.course`, 'span', '', 'Course or context')}</div>
+          ${t(`projects.${i}.desc`, 'p', '', 'What it is and what you did')}
+          ${safeUrl(p.url) ? `<a class="go" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Read the report</a>` : ''}
+          <input class="url" type="url" id="purl${i}" data-url="projects.${i}.url" value="${esc(p.url)}" placeholder="https:// link to the report (optional)" aria-label="Project link">
+          <div class="tags">${p.tags.map((g, j) => `<span class="tag">${t(`projects.${i}.tags.${j}`, 'span', '', 'Tag')}${x('delTag', i, j)}</span>`).join('')}<button class="miniAdd ed" type="button" data-act="addTag" data-i="${i}">+ tag</button></div>
+        </div>
+      </article>`).join('')}
+      <button class="add ed" type="button" data-act="addProject">+ Add project</button>
+    </div>`;
+  $('aboutOut').innerHTML = `
+    <div class="aboutGrid">
+      <div class="secHead">${t('aboutTitle', 'h2')}</div>
+      <div class="skills">${S.skills.map((g, i) => `
+        <div>${t(`skills.${i}.group`, 'h3', '', 'Skill group')}
+          <div class="row">${g.items.map((it, j) => `<span class="tag">${t(`skills.${i}.items.${j}`, 'span', '', 'Skill')}${x('delSkill', i, j)}</span>`).join('')}<button class="miniAdd ed" type="button" data-act="addSkill" data-i="${i}">+ skill</button></div>
+        </div>`).join('')}
+        <button class="miniAdd ed" type="button" data-act="addGroup">+ skill group</button>
+      </div>
+    </div>`;
+  $('certOut').innerHTML = `
+    <div class="secHead">${t('certsTitle', 'h2')}</div>
+    <div class="certs">${(S.certs || []).map((c, i) => `
+      <figure class="cert">${x('delCert', i)}
+        <button class="shot" type="button" data-act="zoom" data-i="${i}" aria-label="Open ${esc(c.title)}">${img(c.img) ? `<img src="${esc(img(c.img))}" alt="${esc(c.title)}" loading="lazy">` : ''}</button>
+        ${picBtn(`certs.${i}.img`)}
+        <figcaption>${t(`certs.${i}.title`, 'b', '', 'Certificate name')}${t(`certs.${i}.by`, 'small', '', 'Issued by, date')}</figcaption>
+      </figure>`).join('')}
+      <button class="add ed" type="button" data-act="addCert">+ Add certificate</button>
+    </div>`;
+  $('expOut').innerHTML = `
+    <div class="secHead">${t('expTitle', 'h2')}</div>
+    <ol class="jobs">${S.jobs.map((j, i) => `
+      <li>${x('delJob', i)}
+        ${t(`jobs.${i}.when`, 'div', 'when', 'When')}
+        <div>${t(`jobs.${i}.title`, 'h3', '', 'Job title')}${t(`jobs.${i}.org`, 'div', 'org', 'Company')}${j.desc || editing ? t(`jobs.${i}.desc`, 'p', '', 'Details') : ''}</div>
+      </li>`).join('')}</ol>
+    <button class="add ed" type="button" data-act="addJob" style="width:100%;min-height:64px;margin-top:16px">+ Add entry</button>`;
+  $('contactOut').innerHTML = `
+    ${t('contactTitle', 'h2')}
+    <a class="mail" href="mailto:${esc(S.email)}">${t('email', 'span', '', 'you@email.com')}</a>
+    <div class="links">${S.links.map((l, i) => `
+      <span class="btn">${(safeUrl(l.url) || wa(l.url)) && !editing ? `<a href="${esc(safeUrl(l.url) || wa(l.url))}" target="_blank" rel="noopener" style="text-decoration:none">${esc(l.label)}${wa(l.url) ? ' · ' + esc(String(l.url).trim()) : ''}</a>` : t(`links.${i}.label`, 'span', '', 'Label')}${x('delLink', i)}</span>
+      <input class="url" type="url" id="lurl${i}" data-url="links.${i}.url" value="${esc(l.url)}" placeholder="https:// link or phone number for ${esc(l.label)}" aria-label="Link address" style="max-width:280px">`).join('')}
+      <button class="miniAdd ed" type="button" data-act="addLink">+ link</button>
+    </div>
+    <footer>${t('footer', 'span', '', 'Footer note')}<span>© ${new Date().getFullYear()} ${esc(S.name)}</span></footer>`;
+  applyEditable();
+}
+function applyEditable() {
+  document.body.classList.toggle('editing', editing);
+  for (const el of document.querySelectorAll('[data-k]')) {
+    if (editing) { try { el.contentEditable = 'plaintext-only'; } catch { el.contentEditable = 'true'; } if (el.contentEditable === 'inherit') el.contentEditable = 'true'; el.spellcheck = true; }
+    else el.removeAttribute('contenteditable');
+  }
+}
+function markDirty() { dirty = true; $('barMsg').textContent = 'Unsaved changes'; try { localStorage.setItem(DRAFT, JSON.stringify(S)); } catch {} }
+
+document.addEventListener('input', e => {
+  const k = e.target.closest?.('[data-k]'); if (k && editing) { set(k.dataset.k, k.innerText.replace(/\n+$/,'')); markDirty(); return; }
+  const u = e.target.dataset?.url; if (u) { set(u, e.target.value.trim()); markDirty(); }
+});
+document.addEventListener('keydown', e => { const k = e.target.closest?.('[data-k]'); if (k && e.key === 'Enter' && !/desc|More|Lead|intro/.test(k.dataset.k)) { e.preventDefault(); k.blur(); } });
+document.addEventListener('click', e => {
+  if (editing && e.target.closest('a') && !e.target.closest('[data-act]')) { e.preventDefault(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.dataset.i, j = +b.dataset.j;
+  const acts = {
+    addProject: () => S.projects.push({ title: 'New project', course: 'Course', desc: 'What it is and what you did.', tags: ['Tag'], url: '' }),
+    delProject: () => S.projects.splice(i, 1),
+    addTag: () => S.projects[i].tags.push('Tag'), delTag: () => S.projects[i].tags.splice(j, 1),
+    addSkill: () => S.skills[i].items.push('Skill'), delSkill: () => { S.skills[i].items.splice(j, 1); if (!S.skills[i].items.length) S.skills.splice(i, 1); },
+    addGroup: () => S.skills.push({ group: 'New group', items: ['Skill'] }),
+    addJob: () => S.jobs.unshift({ when: String(new Date().getFullYear()), title: 'Title', org: 'Place', desc: '' }),
+    delJob: () => S.jobs.splice(i, 1),
+    addCert: () => { S.certs = S.certs || []; S.certs.push({ title: 'New certificate', by: 'Issued by, date', img: '' }); pickFor(`certs.${S.certs.length - 1}.img`); },
+    delCert: () => S.certs.splice(i, 1),
+    noPic: () => set(b.dataset.p, ''),
+    addLink: () => S.links.push({ label: 'New link', url: 'https://' }), delLink: () => S.links.splice(i, 1)
+  };
+  if (b.dataset.act === 'zoom') { const c = S.certs[i]; if (img(c.img)) { $('lbImg').src = img(c.img); $('lbImg').alt = c.title; $('lbCap').textContent = c.title; try { $('lb').showModal(); } catch {} } return; }
+  if (b.dataset.act === 'pic') { pickFor(b.dataset.p); return; }
+  if (acts[b.dataset.act]) { acts[b.dataset.act](); markDirty(); render(); }
+});
+
+let pickPath = null, assets = null;
+function pickFor(p) { pickPath = p; $('picIn').value = ''; $('picIn').click(); }
+$('picIn').addEventListener('change', async () => {
+  const f = $('picIn').files[0]; if (!f || !pickPath) return;
+  $('barMsg').textContent = 'Uploading picture…';
+  try { if (!assets) { const fr = new FileReader(); const url = await new Promise((ok, no) => { fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(f); }); set(pickPath, url); } else { const r = await assets.upload(f); set(pickPath, r.url || ('/_blob/' + r.id)); } markDirty(); render(); $('barMsg').textContent = 'Picture added. Save to keep it.'; }
+  catch { $('barMsg').textContent = 'Upload failed. Try a smaller JPEG or PNG.'; }
+});
+$('lbX').addEventListener('click', () => $('lb').close());
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) $('lb').close(); });
+function buildDoc() {
+  const d = new DOMParser().parseFromString('<!DOCTYPE html>' + SRC, 'text/html');
+  for (const el of [...d.head.children, ...d.body.children]) if (!el.hasAttribute('data-pf')) el.remove();
+  d.documentElement.removeAttribute('data-theme');
+  d.documentElement.removeAttribute('style');
+  d.getElementById('pf-data').textContent = '\n' + JSON.stringify(S).replace(/</g, '\\u003c') + '\n';
+  d.querySelector('title').textContent = (S.name || 'My') + ' — Portfolio';
+  return '<!DOCTYPE html>\n' + d.documentElement.outerHTML;
+}
+function setEditing(on) { editing = on; $('editBtn').textContent = on ? 'Stop editing' : 'Edit page'; render(); }
+$('editBtn').addEventListener('click', () => setEditing(!editing));
+$('discardBtn').addEventListener('click', () => { S = JSON.parse(JSON.stringify(original)); dirty = false; try { localStorage.removeItem(DRAFT); } catch {} $('barMsg').textContent = 'Changes discarded'; render(); });
+$('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(S, null, 2)); $('barMsg').textContent = 'Page data copied'; } catch { $('barMsg').textContent = 'Copy was blocked here'; } });
+$('saveBtn').addEventListener('click', async () => {
+  if (!art) { const b = new Blob([buildDoc()], { type: 'text/html' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove(); try { localStorage.removeItem(DRAFT); } catch {} dirty = false; $('barMsg').textContent = 'Downloaded index.html. Upload it to your host to publish.'; return; }
+  $('saveBtn').disabled = true; $('barMsg').textContent = 'Saving…';
+  try { await art.publish(buildDoc()); try { localStorage.removeItem(DRAFT); } catch {} dirty = false; $('barMsg').textContent = 'Saved'; }
+  catch (err) { $('barMsg').textContent = /conflict/i.test(String(err?.code || err?.message)) ? 'Page changed elsewhere; reloading' : 'Could not save: you may not have edit rights'; }
+  finally { $('saveBtn').disabled = false; }
+});
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+try { const d = localStorage.getItem(DRAFT); if (d) { const p = JSON.parse(d); if (p && p.projects) { S = p; dirty = true; } } } catch {}
+render();
+if (dirty) { $('barMsg').textContent = 'Unsaved changes restored'; }
+
+(async () => {
+  try {
+    if (!window.claude?.use) { if (location.hash === '#edit') { $('editBtn').hidden = false; $('saveBtn').textContent = 'Download updated page'; if (dirty) setEditing(true); } return; }
+    const [a, u] = await Promise.all([window.claude.use('artifact'), window.claude.use('user')]);
+    art = a;
+    try { assets = await window.claude.use('assets'); } catch {}
+    let ok = !!a;
+    if (u) { try { ok = ok && ((await u.canEdit()) || (await u.isOwner())); } catch {} }
+    canWrite = ok;
+    if (ok) { $('editBtn').hidden = false; if (dirty) setEditing(true); }
+  } catch {}
+})();
+}
+</script>
+</body>
+</html>
