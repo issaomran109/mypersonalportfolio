@@ -42,6 +42,11 @@ body.cur-on .cur-dot,body.cur-on .cur-ring{opacity:1}
 .tag.picked,.chip.picked{background:#ff4d5a!important;color:#fff!important}
 .cur-burst{position:fixed;width:70px;height:70px;border-radius:50%;border:2px solid #ff4d5a;pointer-events:none;z-index:9998;transform:translate(-50%,-50%) scale(.2);animation:burst .5s ease-out forwards}
 @keyframes burst{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+nav a:not(.brand){display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;text-decoration:none!important}
+nav a:not(.brand):hover{background:#ff4d5a;border-color:#ff4d5a;color:#fff}
+nav{gap:10px 10px}
+nav .brand{margin-right:auto;padding-right:12px}
+@media(max-width:600px){nav a:not(.brand){padding:6px 12px;min-height:36px;font-size:14px}}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;max-width:1240px;margin:0 auto 40px}
 nav .brand{font-family:Unbounded,sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
 nav a{text-decoration:none;font-weight:500;padding:10px 0}
