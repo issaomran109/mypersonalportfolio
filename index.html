@@ -25,6 +25,15 @@ a{color:inherit}
 .band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--field);color:var(--fieldInk);padding-top:18px}
+.hero{position:relative;overflow:hidden}
+.hero>*:not(#bgfx){position:relative;z-index:1}
+#bgfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;will-change:transform}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#ff4d5a}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid #6f9bff;transition:width .2s,height .2s,margin .2s,background-color .2s,border-color .2s}
+.cur-ring.big{width:62px;height:62px;margin:-31px 0 0 -31px;background-color:rgba(111,155,255,.14);border-color:#ff4d5a}
+.cur-ring.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+body.cur-on .cur-dot,body.cur-on .cur-ring{opacity:1}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;max-width:1240px;margin:0 auto 40px}
 nav .brand{font-family:Unbounded,sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
 nav a{text-decoration:none;font-weight:500;padding:10px 0}
@@ -128,6 +137,7 @@ body.editing .url{display:block}
 </head>
 <body data-pf>
 <header class="hero band" id="top" data-pf>
+  <canvas id="bgfx" aria-hidden="true"></canvas>
   <nav><a class="brand" href="#top" id="navBrand">Issa Omran</a><a href="#work">Projects</a><a href="#about">Skills</a><a href="#certificates">Certificates</a><a href="#experience">Education</a><a href="#contact">Contact</a><button class="btn" id="editBtn" type="button" hidden>Edit page</button></nav>
   <div class="wrap" id="heroOut"></div>
 </header>
@@ -143,6 +153,68 @@ body.editing .url{display:block}
 <div id="bar" role="toolbar" aria-label="Edit tools" data-pf><span class="msg" id="barMsg">Editing: click any text to change it</span><button class="btn" id="discardBtn" type="button">Discard</button><button class="btn" id="copyBtn" type="button">Copy data</button><button class="btn solid" id="saveBtn" type="button">Save changes</button></div>
 <script id="pf-data" type="application/json" data-pf>
 {"name": "Issa Omran", "role": "Industrial Engineering student", "intro": "I'm interested in process optimization, operational performance and data-driven decisions, and I enjoy turning messy processes into ones that run smoothly.", "location": "HTU, Amman, Jordan", "status": "Graduating 2028-2029", "email": "issaomran.109@gmail.com", "photo": "img/htu-logo-light.png", "photoFit": "logo", "workTitle": "Projects", "workNote": "Course Projects Completed During My Bachelor's Degree in Industrial Engineering at HTU", "projects": [{"title": "CHRG sales and profit analytics", "course": "Data Analytics", "desc": "Business intelligence and predictive analytics on sales, profit, discounts, regions and customer segments to find what really drives profitability.", "tags": ["Business intelligence", "Predictive analytics", "Power BI", "SQL", "Python"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQAdDUwyXpWqQ5n1MkcPUH68AZUlWpVbvqGbG3dm9nZqkQQ?e=EL0ow9", "img": "img/chrg.jpg"}, {"title": "Almarai financial analysis", "course": "Financial Analysis", "desc": "A financial analysis of Almarai Company covering its statements, ratios, cash flow and investment feasibility.", "tags": ["Financial ratios", "Cash flow", "Feasibility"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQAH8HMUuo8RQL3ZWH1RQbiKAdcrL6P91YYl929GI96onhI?e=o1d9pU", "img": "img/almarai.jpg"}, {"title": "FreshBite optimization framework", "course": "Operations Research", "desc": "An integrated optimization framework for FreshBite's production, sourcing, scheduling and distribution decisions.", "tags": ["Optimization", "Scheduling", "Supply chain", "Python"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCjoNZhMiuOQoffRT-WCS_IARTbYMLIrt3gp1Jta9phwII?e=E48Uc6", "img": "img/freshbite.jpg"}, {"title": "Course registration and can manufacturing", "course": "Quality and Process Improvement", "desc": "A Lean Six Sigma, SPC and DOE project to improve HTU's course registration process and analyze a can manufacturing process.", "tags": ["Lean Six Sigma", "SPC", "DOE", "DMAIC"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQDbEkQVBidUQ5M72DrqRuKPAbT-n5PUMKof6YlrSZybNLY?e=FH9M3Z", "img": "img/qpi.jpg"}, {"title": "Plastic freezing bag factory SPC", "course": "Statistical Process Control", "desc": "An SPC study of bag dimensions and defect rates at a plastic freezing bag factory.", "tags": ["SPC", "Control charts", "Minitab"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCVGk7iIpKMSJ3wa3XxGabgAYZpuO-7vzU4FmUVLd0po9E?e=qdg4tL", "img": "img/spc.jpg"}, {"title": "KindWashPlus", "course": "Engineering Design", "desc": "A portable hygiene assistant that helps elderly users wash their hands and feet safely.", "tags": ["Product design", "Accessibility", "SolidWorks"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQA1LwKf4C4pRr1udXY5TrDBAUp4cyeDvDgskpodfCil_MM?e=TonoqJ", "img": "img/kindwash.jpg"}, {"title": "HTU PathFinder", "course": "Introduction to AI and Data Science", "desc": "An AI academic advising system that checks eligibility, suggests majors and answers admission questions.", "tags": ["AI", "Python", "Data science"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQDLzaAPgxbjQ6q7qrCKhp2IAV5EVCmp3yzcXSoe3IdlFp4?e=n5mUIr", "img": "img/pathfinder.jpg"}, {"title": "Moisture-free plastic production", "course": "Managing a Professional Engineering Project", "desc": "A reliability project to reduce moisture-related defects in plastic production.", "tags": ["Reliability", "Quality", "Project management", "Engineering tools"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQC1Gapwx7XgTIWIEJQB1HMOAf-F_GpM-17TP535rk-c1-I?e=3WIbLP", "img": "img/moisture.jpg"}, {"title": "SPM-Cool PV", "course": "Professional Engineering Management", "desc": "A predictive maintenance and cooling system for solar PV farms.", "tags": ["Predictive maintenance", "Solar energy", "Engineering management"], "url": "https://hatuniversity-my.sharepoint.com/:b:/g/personal/24110576_htu_edu_jo/IQCAqK228vNzR4eKJR5BBJl-ASx1J-SbPckG6S2phruzsXw?e=IqeYag", "img": "img/spmcool.jpg"}], "aboutTitle": "Skills", "aboutLead": "Hello, I'm Issa, an Industrial Engineering student at Al Hussein Technical University (HTU).", "aboutMore": "Welcome to my portfolio, where I showcase my skills, certifications, awards, achievements, and academic projects throughout my journey as an Industrial Engineering student at HTU. \nThis portfolio reflects my passion for process improvement, systems optimization, and problem-solving, as well as my commitment to continuous learning and professional development.", "skills": [{"group": "Technical skills", "items": ["Process improvement", "Lean Six Sigma", "DMAIC", "SPC", "Quality control", "Data analysis", "Power BI", "Microsoft Project", "Microsoft Office", "AutoCAD", "SolidWorks", "Minitab", "Python", "SQL"]}, {"group": "Soft skills", "items": ["Leadership", "Teamwork", "Communication", "Presentation", "Problem solving", "Critical thinking", "Time management"]}, {"group": "Languages", "items": ["Arabic (native)", "English (fluent)", "French (elementary)"]}], "certsTitle": "Certificates & awards", "certs": [{"title": "Lean Six Sigma White Belt", "by": "The Council for Six Sigma Certification", "img": "img/cert-lss.jpg"}, {"title": "Business Analytics with Excel", "by": "Microsoft and Simplilearn SkillUp", "img": "img/cert-excel.jpg"}, {"title": "Data Analyst 101", "by": "Microsoft and Simplilearn SkillUp", "img": "img/cert-data101.jpg"}, {"title": "Volunteer participation certificate", "by": "National Center for Non-Profit Sector, 38 volunteer hours", "img": "img/cert-volunteer.jpg"}, {"title": "IELTS Academic, overall band 7.0 (C1)", "by": "British Council, IDP and Cambridge English", "img": "img/cert-ielts.jpg"}, {"title": "Award ceremony at HTU", "by": "Al Hussein Technical University", "img": "img/award-htu.jpg"}], "expTitle": "Education", "jobs": [{"when": "Now to 2029", "title": "Bachelor's in Industrial Engineering", "org": "Al Hussein Technical University (HTU), Amman", "desc": ""}, {"when": "Graduated", "title": "American Diploma, SAT ", "org": "Al Kon International School, Jeddah", "desc": "Class of 2024"}], "contactTitle": "Let's connect.", "links": [{"label": "WhatsApp", "url": "0793444933"}], "footer": "Welcome to my portfolio."}
+</script>
+<script id="pf-fx" data-pf>
+{
+const fine = matchMedia('(pointer: fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* custom cursor: a dot that follows exactly and a ring that trails behind */
+if (fine && !calm) {
+  const dot = document.createElement('div'), ring = document.createElement('div');
+  dot.className = 'cur-dot'; ring.className = 'cur-ring';
+  document.body.append(dot, ring);
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; document.body.classList.add('cur-on'); dot.style.transform = `translate3d(${mx}px,${my}px,0)`; }, { passive: true });
+  document.addEventListener('pointerleave', () => document.body.classList.remove('cur-on'));
+  addEventListener('blur', () => document.body.classList.remove('cur-on'));
+  document.addEventListener('pointerover', e => ring.classList.toggle('big', !!e.target.closest?.('a,button,.shot,[data-k],input')));
+  addEventListener('pointerdown', () => ring.classList.add('down'));
+  addEventListener('pointerup', () => ring.classList.remove('down'));
+  const follow = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(follow); };
+  requestAnimationFrame(follow);
+}
+/* animated background: drifting network of nodes in the top section that reacts to the mouse */
+const cv = document.getElementById('bgfx');
+if (cv && cv.getContext) {
+  const ctx = cv.getContext('2d'), hero = cv.parentElement;
+  let W = 0, H = 0, dpr = 1, nodes = [], mouse = null, running = true, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(24, Math.min(90, Math.round(W * H / 16000)));
+    nodes = Array.from({ length: n }, (_, i) => ({ x: rnd() * W, y: rnd() * H, vx: (rnd() - .5) * .35, vy: (rnd() - .5) * .35, r: 1.4 + rnd() * 1.8, red: i % 9 === 0 }));
+    if (calm) draw(false);
+  };
+  const draw = move => {
+    ctx.clearRect(0, 0, W, H);
+    const L = Math.min(150, Math.max(90, W / 9));
+    for (const p of nodes) {
+      if (move) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        if (mouse) { const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy); if (d < 200 && d > 1) { p.x += dx / d * .25; p.y += dy / d * .25; } }
+      }
+    }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < L) { ctx.strokeStyle = `rgba(143,176,255,${(1 - d / L) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    if (mouse) for (const p of nodes) {
+      const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+      if (d < 200) { ctx.strokeStyle = `rgba(255,120,130,${(1 - d / 200) * .45})`; ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    }
+    for (const p of nodes) { ctx.fillStyle = p.red ? 'rgba(255,77,90,.9)' : 'rgba(220,230,255,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  };
+  const loop = () => { if (running && !calm) draw(true); requestAnimationFrame(loop); };
+  hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; }, { passive: true });
+  hero.addEventListener('pointerleave', () => { mouse = null; });
+  const fxRO = new ResizeObserver(size); fxRO.observe(hero);
+  const fxIO = new IntersectionObserver(es => { running = es[0].isIntersecting; }); fxIO.observe(hero);
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+  size(); requestAnimationFrame(loop);
+}
+}
 </script>
 <script id="pf-main" data-pf>
 {
